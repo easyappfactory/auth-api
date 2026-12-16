@@ -36,7 +36,7 @@ class InternalSecretFilter(
         // 문자열 != 가 아니라 상수시간 비교를 쓴다.
         // 일반 비교는 앞에서부터 다른 문자를 만나면 즉시 반환하므로,
         // 응답 시간 차이로 시크릿을 한 글자씩 추측당할 수 있다.
-        if (!MessageDigest.isEqual(provided, secret.toByteArray())) {
+        if (secret.isBlank() || !MessageDigest.isEqual(provided, secret.toByteArray())) {
             logger.warn("[internal-api] X-Internal-Secret 불일치 - ${request.requestURI}")
             response.status = HttpStatus.FORBIDDEN.value()
             return

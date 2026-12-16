@@ -34,6 +34,7 @@ class InternalMemberController(
         return CommonResponse.success(data = UserInfoResponse(
             userId = userInfo.userId,
             email = userInfo.email,
+            emailVerified = userInfo.emailVerified,
             nickname = userInfo.nickname,
             phoneNumber = userInfo.phoneNumber,
         ))
@@ -42,6 +43,7 @@ class InternalMemberController(
     data class UserInfoResponse(
         val userId: String,
         val email: String,
+        val emailVerified: Boolean,
         val nickname: String,
         val phoneNumber: String?,
     )

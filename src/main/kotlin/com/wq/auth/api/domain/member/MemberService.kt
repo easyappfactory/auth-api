@@ -28,6 +28,7 @@ class MemberService(
         val userId: String,
         val nickname: String,
         val email: String,
+        val emailVerified: Boolean,
         val phoneNumber: String?,
         val providers: List<ProviderType>,
     )
@@ -71,6 +72,7 @@ class MemberService(
             userId = member.opaqueId,
             nickname = member.nickname,
             email = email!!,
+            emailVerified = member.isEmailVerified,
             phoneNumber = member.phoneNumber,
             providers = providers
         )

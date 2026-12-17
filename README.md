@@ -48,9 +48,11 @@ grep -v '^-----' jwt-private.pem | tr -d '\n' | pbcopy   # JWT_PRIVATE_KEY 값�
 등록: GitHub 저장소 **Settings → Environments → (alpha | production) → `AUTH_BE_ENV_FILE`** 을 열어 아래 줄을 추가합니다. 환경마다 키를 따로 만듭니다. 배포 워크플로가 이 시크릿을 EC2 의 `env/auth-api.env` 로 복사하므로 서버에서 손댈 것은 없습니다.
 
 ```
-JWT_PRIVATE_KEY=MIIEvAIBADANBgkqhkiG9w0BAQEFAASCBKYwggSiAgEAAoIBAQD...   # 한 줄
+JWT_PRIVATE_KEY=MIIEvAIBADANBgkqhkiG9w0BAQEFAASCBKYwggSiAgEAAoIBAQD...==
 ```
 
+- 위 값은 형식 예시입니다. 실제 값은 `pbcopy` 로 복사한 PEM 본문을 사용합니다. 터미널 출력 끝의 zsh `%` 표시를 함께 복사하지 마세요.
+- 값 뒤에 주석·따옴표·공백을 붙이지 않습니다. `# 메모` 같은 글자가 값에 섞이면 base64 해독에 실패해 기동하지 못합니다. 키의 길이는 인코딩 결과에 따라 달라지므로 예시 길이와 비교하지 않습니다.
 - 청첩장(alpha·prod): `JWT_SECRET` 줄은 그대로 두고 이 줄만 추가합니다(아래 전환 절차).
 - lnb: `JWT_PRIVATE_KEY` 만 넣고 `JWT_SECRET` 은 넣지 않습니다.
 - 등록이 끝나면 로컬의 `jwt-private.pem` 을 삭제합니다. 저장소에 커밋하지 않습니다. 테스트 코드의 `TestJwtKeys` 키는 테스트 전용이라 운영에 쓰면 안 됩니다.
